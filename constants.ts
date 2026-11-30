@@ -1,0 +1,287 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import { Destination, TravelService, AgencyOffice, FAQItem, Appointment } from './types';
+import japanImg from './src/assets/images/dest_japan_kyoto_1796036908500.jpg';
+import franceImg from './src/assets/images/dest_france_landmark_1796037628737.jpg';
+import ukImg from './src/assets/images/dest_uk_landmark_1796037628814.jpg';
+import canadaImg from './src/assets/images/dest_canada_banff_1796036909175.jpg';
+import dubaiImg from './src/assets/images/dest_dubai_landmark_1796037629872.jpg';
+import sydneyImg from './src/assets/images/dest_sydney_landmark_1796037629448.jpg';
+
+export const BRAND = {
+  name: 'LevelFlight',
+  tagline: 'Travel, prepared with precision.',
+  subtitle: 'Private consular visa advisory and dossier audits.',
+  contactEmail: 'contact@levelup-ecosystem.com',
+  advisoryEmail: 'contact@levelup-ecosystem.com',
+  phone: 'contact@levelup-ecosystem.com',
+};
+
+export const DESTINATIONS: Destination[] = [
+  {
+    id: 'japan',
+    name: 'Japan',
+    country: 'Japan',
+    region: 'Asia',
+    tagline: 'Entry checklist & visa preparation.',
+    description: 'Entry review, eVisa & consular assistance, and itinerary verification.',
+    overview: 'Advisory for Tokyo, Kyoto, and Hokkaido. We verify passport validity, accommodation confirmations, and financial records for US and international passport holders.',
+    imageUrl: japanImg,
+    gallery: [japanImg],
+    visaTypes: ['Short-Term Tourism (90 Days)', 'Business & Exchange', 'Long-Stay Visa', 'Student Mobility'],
+    documentChecklist: [
+      'Valid passport (6+ months)',
+      'Confirmed return flight',
+      'Hotel & daily itinerary',
+      '3 months bank statements',
+    ],
+    consularNotes: 'US passport holders are visa-exempt up to 90 days. Other nationals should apply 6–8 weeks ahead.',
+    popularPeriod: 'Mar–May & Oct–Nov',
+    advisoryFee: '$165',
+    isPopular: true,
+  },
+  {
+    id: 'france-schengen',
+    name: 'France & Schengen',
+    country: 'France',
+    region: 'Europe',
+    tagline: 'Schengen Type C & D dossier audit.',
+    description: 'Short-stay and long-stay Schengen visa preparation and VFS guidance.',
+    overview: 'Complete file auditing across all 29 Schengen states, covering travel insurance verification, flight reservations, and formal financial statements.',
+    imageUrl: franceImg,
+    gallery: [franceImg],
+    visaTypes: ['Schengen Tourist (Type C)', 'Business Mission', 'Long-Stay (Type D)', 'Family Visit'],
+    documentChecklist: [
+      'Schengen insurance ($35,000+)',
+      'Proof of accommodation',
+      '3 months bank statements',
+      'Confirmed flight itinerary',
+    ],
+    consularNotes: 'Submit dossiers 5–6 weeks before departure. Decisions rest with the French Consulate.',
+    popularPeriod: 'May–September',
+    advisoryFee: '$180',
+    isPopular: true,
+  },
+  {
+    id: 'united-kingdom',
+    name: 'United Kingdom',
+    country: 'United Kingdom',
+    region: 'Europe',
+    tagline: 'UKVI & ETA entry advisory.',
+    description: 'Standard Visitor Visa guidance, ETA updates, and document review.',
+    overview: 'Dedicated UKVI visitor visa dossier preparation, biometrics scheduling, and certified English translation verification.',
+    imageUrl: ukImg,
+    gallery: [ukImg],
+    visaTypes: ['Standard Visitor (6 Months)', 'Long-Term Visitor (2–10 Yr)', 'Transit Visa', 'Business Visitor'],
+    documentChecklist: [
+      'Certified English translations',
+      'Verifiable income & funds',
+      'Employment or property ties',
+      'Travel & hotel bookings',
+    ],
+    consularNotes: 'UKVI processing averages 3–6 weeks after biometric enrollment.',
+    popularPeriod: 'April–October',
+    advisoryFee: '$175',
+    isPopular: false,
+  },
+  {
+    id: 'canada',
+    name: 'Canada',
+    country: 'Canada',
+    region: 'North America',
+    tagline: 'TRV, eTA & permit compliance.',
+    description: 'Visitor Visa (TRV) preparation, eTA validation, and IRCC file review.',
+    overview: 'Structured visa applications aligned with IRCC standards for Canadian leisure, business, and academic stays.',
+    imageUrl: canadaImg,
+    gallery: [canadaImg],
+    visaTypes: ['Visitor Visa (TRV)', 'Electronic Travel Auth (eTA)', 'Study Permit', 'Super Visa'],
+    documentChecklist: [
+      'Tax returns & bank records',
+      'Employment & asset proof',
+      'Invitation letter (if applicable)',
+      'Prior travel history',
+    ],
+    consularNotes: 'Early file auditing avoids incomplete IRCC submissions and processing delays.',
+    popularPeriod: 'May–October',
+    advisoryFee: '$190',
+    isPopular: true,
+  },
+  {
+    id: 'united-arab-emirates',
+    name: 'United Arab Emirates',
+    country: 'UAE',
+    region: 'Middle East',
+    tagline: 'eVisa & executive entry support.',
+    description: 'Tourist eVisa coordination, Golden Visa criteria, and document attestation.',
+    overview: 'Streamlined tourist visa processing and legal document attestation for Dubai and Abu Dhabi travelers.',
+    imageUrl: dubaiImg,
+    gallery: [dubaiImg],
+    visaTypes: ['30 & 60-Day Tourist Visa', 'Multi-Entry Tourist', 'Golden Visa Advisory', 'Corporate Delegate'],
+    documentChecklist: [
+      'Passport biographical scan',
+      'White-background ID photo',
+      'Confirmed flights & hotel',
+      'UAE medical coverage',
+    ],
+    consularNotes: 'US citizens receive 30-day entry on arrival. Pre-arranged eVisas clear in 3–5 days.',
+    popularPeriod: 'November–April',
+    advisoryFee: '$140',
+    isPopular: false,
+  },
+  {
+    id: 'australia',
+    name: 'Australia',
+    country: 'Australia',
+    region: 'Oceania',
+    tagline: 'Subclass 600 & ETA advisory.',
+    description: 'Visitor Visa dossier checks, ETA Subclass 601, and GTE statement review.',
+    overview: 'Targeted guidance for Australian Department of Home Affairs tourist and business visitor filings.',
+    imageUrl: sydneyImg,
+    gallery: [sydneyImg],
+    visaTypes: ['Visitor Visa (Subclass 600)', 'ETA (Subclass 601)', 'Work & Holiday (462)', 'Business Stream'],
+    documentChecklist: [
+      'Financial self-sufficiency ($5,000+)',
+      'Genuine Temporary Entrant note',
+      'Employer leave approval',
+      'International travel log',
+    ],
+    consularNotes: 'US travelers qualify for mobile ETA; consular visitor visas require 4 weeks lead time.',
+    popularPeriod: 'September–April',
+    advisoryFee: '$175',
+    isPopular: false,
+  },
+];
+
+export const SERVICES: TravelService[] = [
+  {
+    id: 'travel-consultation',
+    title: 'Individual Travel Consultation',
+    subtitle: 'Itinerary & entry review',
+    description: 'Review passport validity, transit rules, and departure timelines before booking flights.',
+    duration: '45 min',
+    feeNotice: 'Fixed advisory fee',
+    deliverables: [
+      'Custom entry & transit checklist',
+      'Departure & visa timeline',
+    ],
+    requirements: ['Passport copy', 'Planned travel dates'],
+    category: 'Consultation',
+  },
+  {
+    id: 'visa-file-audit',
+    title: 'Consular Visa File Audit',
+    subtitle: 'Full document verification',
+    description: 'Line-by-line verification of bank records, employer letters, and consular forms.',
+    duration: '60 min',
+    feeNotice: 'Includes pre-submission review',
+    deliverables: [
+      'Complete dossier compliance audit',
+      'Biometric center readiness brief',
+    ],
+    requirements: ['Passport & travel history', 'Financial statements'],
+    category: 'Visa Assistance',
+  },
+  {
+    id: 'student-family-mobility',
+    title: 'Student & Family Mobility',
+    subtitle: 'Long-stay & relocation prep',
+    description: 'Structured sponsorship, enrollment, and multi-applicant file preparation.',
+    duration: '60 min',
+    feeNotice: 'Tailored by family size',
+    deliverables: [
+      'Sponsorship & guarantee check',
+      'Harmonized family visa binder',
+    ],
+    requirements: ['Enrollment or family records', 'Sponsor financials'],
+    category: 'Relocation',
+  },
+];
+
+export const AGENCY_OFFICES: AgencyOffice[] = [
+  {
+    id: 'global-video-advisory',
+    name: 'Private Video Advisory Desk',
+    city: 'Online / Worldwide',
+    country: 'Global',
+    address: 'Encrypted 1-on-1 Video Consultation',
+    phone: 'contact@levelup-ecosystem.com',
+    email: 'contact@levelup-ecosystem.com',
+    hours: 'Mon – Fri · 09:00 – 18:00 EST',
+    transit: 'Secure link issued upon booking',
+    advisors: ['Jonathan Vance · Senior Consular Advisor', 'Elena Valenti · Schengen & UK Specialist'],
+  },
+  {
+    id: 'consular-audit-desk',
+    name: 'Consular File Audit Desk',
+    city: 'Digital Review',
+    country: 'Global',
+    address: 'Remote Document & Compliance Review',
+    phone: 'contact@levelup-ecosystem.com',
+    email: 'contact@levelup-ecosystem.com',
+    hours: 'Mon – Fri · 09:00 – 18:00 EST',
+    transit: 'Digital dossier verification',
+    advisors: ['Sylvain Mercier · Diplomatic Protocol', 'Sophie Laurent · European Mobility'],
+  },
+  {
+    id: 'executive-mobility-desk',
+    name: 'Executive Mobility Desk',
+    city: 'Priority Channel',
+    country: 'Global',
+    address: 'Dedicated Priority Advisor Channel',
+    phone: 'contact@levelup-ecosystem.com',
+    email: 'contact@levelup-ecosystem.com',
+    hours: 'Priority Coverage · 7 Days',
+    transit: 'Expedited file harmonization',
+    advisors: ['David Chen · Asia-Pacific & Americas', 'Claire Martin · Executive Mobility'],
+  },
+];
+
+export const FAQ_ITEMS: FAQItem[] = [
+  {
+    id: 'faq-1',
+    category: 'Appointments',
+    question: 'How do private consultations work?',
+    answer: 'Every session takes place via encrypted video call with a senior advisor who reviews your passport, finances, and consular checklist in real time.',
+  },
+  {
+    id: 'faq-2',
+    category: 'Appointments',
+    question: 'What documents should I prepare?',
+    answer: 'Have your passport, last 3 months of bank statements, employment or enrollment letter, and planned travel dates ready.',
+  },
+  {
+    id: 'faq-3',
+    category: 'Visa Requirements',
+    question: 'Does LevelFlight guarantee visa approvals?',
+    answer: 'No agency can guarantee an approval; embassies hold sole authority. We ensure your dossier is complete and free of procedural errors.',
+  },
+  {
+    id: 'faq-4',
+    category: 'Fees & Policies',
+    question: 'Can I reschedule my appointment?',
+    answer: 'Yes, free rescheduling or cancellation is available up to 24 hours prior via contact@levelup-ecosystem.com.',
+  },
+];
+
+export const INITIAL_APPOINTMENTS: Appointment[] = [
+  {
+    id: 'apt-101',
+    referenceNumber: 'LF-US-8491',
+    customerName: 'Victoria Sterling',
+    customerEmail: 'victoria.sterling@example.com',
+    customerPhone: '+1 (212) 555-0143',
+    appointmentType: 'Video Conference Advisory',
+    destinationOfInterest: 'France & Schengen',
+    serviceId: 'visa-file-audit',
+    agencyOffice: 'global-video-advisory',
+    date: '2026-10-14',
+    timeSlot: '10:30 AM',
+    message: 'Family journey planned for Paris. Need guidance on 90-day visa eligibility.',
+    status: 'Confirmed',
+    internalNotes: 'Assigned to Jonathan Vance.',
+    createdAt: '2026-10-08T09:15:00Z',
+  },
+];
