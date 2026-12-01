@@ -6,6 +6,17 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
 import App from './App';
+import { NotFound } from './components/NotFound';
+
+const rawPath = (() => {
+  try {
+    return decodeURIComponent(window.location.pathname);
+  } catch {
+    return window.location.pathname;
+  }
+})();
+const path = (rawPath.replace(/\/+$/, '') || '/').toLowerCase();
+const known = ['/', '/index.html'].includes(path);
 
 const rootElement = document.getElementById('root');
 if (!rootElement) {
@@ -15,6 +26,6 @@ if (!rootElement) {
 const root = createRoot(rootElement);
 root.render(
   <React.StrictMode>
-    <App />
+    {known ? <App /> : <NotFound name='LevelFlight' source='levelflight.levelup-ecosystem.com' bg='#0A1220' fg='#F5F2EB' accent='#C6A66B' accentText='#0A1220' />}
   </React.StrictMode>
 );
