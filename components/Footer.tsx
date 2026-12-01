@@ -167,7 +167,13 @@ export const Footer: React.FC<FooterProps> = ({ onNavClick, onBookClick }) => {
       {/* Clean Bottom Bar */}
       <div className="border-t border-[#44403C] py-6 px-6 md:px-10 lg:px-14 text-[11px] text-[#A8A29E] font-light">
         <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p>© {new Date().getFullYear()} LevelFlight. Independent travel & consular advisory.</p>
+          <p>
+            © {new Date().getFullYear()} LevelFlight. Independent travel & consular advisory. ·{' '}
+            <a href="https://levelup-ecosystem.com/?ref=site" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-[#F5F2EB] transition-colors">
+              <svg width="10" height="10" viewBox="0 0 24 24" aria-hidden="true" style={{ display: 'inline', verticalAlign: '-1px', marginRight: '5px' }}><path fill="currentColor" d="M12 2l2.9 6.9L22 12l-7.1 3.1L12 22l-2.9-6.9L2 12l7.1-3.1z" /></svg>
+              Made with LevelUp
+            </a>
+          </p>
 
           <button
             onClick={scrollToTop}
